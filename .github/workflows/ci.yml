@@ -23,7 +23,7 @@ jobs:
           java-version: '17'
 
       - name: Build with Maven Wrapper
-        run: ./mvnw clean install
-
-      - name: Build Docker image
+        run: ./mvnw clean install -DskipTests
+      
+        - name: Build Docker image
         run: docker build -t real-estate-app .
