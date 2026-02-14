@@ -40,6 +40,18 @@ public class SecurityConfig {
                                 "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()
                 )
+                .cors(cors -> cors.configurationSource(request -> {
+                    var corsConfig = new
+                            org.springframework.web.cors.CorsConfiguration();
+                    corsConfig.setAllowedOrigins(
+                            java.util.List.of("http://localhost:5173"));
+                    corsConfig.setAllowedMethods(
+                            java.util.List.of("GET","POST","PUT","DELETE"));
+                    corsConfig.setAllowedHeaders(
+                            java.util.List.of("*"));
+                    corsConfig.setAllowCredentials(true);
+                    return corsConfig;
+                }))
                 .addFilterBefore(jwtFilter,
                         UsernamePasswordAuthenticationFilter.class);
 
